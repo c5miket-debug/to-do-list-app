@@ -172,6 +172,35 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 }
 .auth-google:hover { border-color: var(--border2); background: var(--surface2); }
 .auth-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+.auth-google-pri {
+  padding: 11px;
+  font-size: 14px;
+  border-color: var(--accent);
+}
+.auth-google-pri:hover { border-color: var(--accent); background: var(--accent-bg); }
+.auth-recommended {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  margin-top: 8px;
+}
+.auth-email-toggle {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font);
+  padding: 4px 0 2px;
+}
+.auth-email-toggle:hover { text-decoration: underline; }
+.auth-email-section { display: none; margin-top: 16px; }
+.auth-email-section.open { display: block; }
 .auth-error {
   background: var(--danger-bg); color: var(--danger); border: 1px solid #f5c6c6;
   border-radius: var(--radius); padding: 10px 12px; font-size: 13px;
@@ -188,6 +217,48 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
   font-size: 12px; color: var(--text3);
 }
 .auth-footer a { color: var(--accent); cursor: pointer; text-decoration: none; }
+
+/* Getting started tips */
+.tips-wrap { display: none; padding: 10px 20px 4px; flex-shrink: 0; }
+.tips-wrap.show { display: block; }
+.tips-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+.tips-title {
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.tips-hide {
+  background: none; border: none; cursor: pointer;
+  font-size: 12px; font-weight: 500; color: var(--accent);
+  font-family: var(--font); padding: 2px 4px;
+}
+.tips-hide:hover { text-decoration: underline; }
+.tips-list {
+  display: flex; gap: 8px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+}
+.tips-list::-webkit-scrollbar { height: 4px; }
+.tips-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+.tip-card {
+  flex: 0 0 260px; scroll-snap-align: start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 12px 12px 10px;
+}
+.tip-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tip-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; padding-right: 4px; }
+.tip-card-body { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.tip-card-body .badge { margin: 0 1px; vertical-align: middle; }
+.tip-card .close-btn { flex-shrink: 0; margin-top: -2px; }
+.tip-gotit {
+  display: inline-block; margin-top: 8px; background: none; border: none;
+  cursor: pointer; font-size: 12px; font-weight: 500; color: var(--accent);
+  font-family: var(--font); padding: 0;
+}
+.tip-gotit:hover { text-decoration: underline; }
 
 /* User menu in topbar */
 .user-menu-wrap { position: relative; }
@@ -246,6 +317,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 .sync-indicator { font-size: 11px; color: var(--text3); font-family: var(--mono); padding: 4px 8px; background: var(--surface2); border-radius: 20px; }
 .sync-indicator.syncing { color: var(--warning); }
 .sync-indicator.error { color: var(--danger); }
+.sync-indicator.pending, .sync-indicator.offline { color: var(--warning); }
 
 /* Filter bar */
 .filterbar { display: flex; align-items: center; gap: 6px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
@@ -254,6 +326,8 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 .chip:hover { border-color: var(--border2); color: var(--text); }
 .chip.on { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(45,91,227,0.3); font-weight: 500; }
 .sort-select { margin-left: auto; font-size: 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 8px; background: var(--surface); color: var(--text2); font-family: var(--font); outline: none; cursor: pointer; }
+.expand-subs-btn { margin-left: 4px; }
+.expand-subs-btn.on { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(45,91,227,0.3); font-weight: 500; }
 
 /* Task list */
 .task-list { flex: 1; overflow-y: auto; padding: 8px 20px; }
@@ -285,11 +359,49 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 .due-meta.overdue { color: var(--danger); font-weight: 500; }
 .due-meta.today { color: var(--warning); font-weight: 500; }
 .recur-meta { font-size: 11px; color: var(--text3); }
-.sub-meta { font-size: 11px; color: var(--text3); }
-.task-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.1s; }
+.sub-meta { font-size: 11px; color: var(--text3); cursor: pointer; padding: 1px 4px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px; }
+.sub-meta:hover { color: var(--text); background: var(--surface2); }
+.sub-bar { width: 28px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+.sub-bar > i { display: block; height: 100%; background: var(--success); }
+.task-subs { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+.task-sub { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 12px; color: var(--text2); }
+.task-sub input[type=checkbox] { accent-color: var(--success); margin-top: 2px; flex-shrink: 0; }
+.task-sub.done span { text-decoration: line-through; color: var(--text3); }
+.cat-handle {
+  cursor: grab; color: var(--text2); font-size: 14px; letter-spacing: -1px;
+  padding: 4px 6px; touch-action: none; user-select: none; flex-shrink: 0; line-height: 1;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+}
+.nav-item:hover .cat-handle, .mob-drawer-item:hover .cat-handle { color: var(--text); border-color: var(--border2); }
+.cat-handle:active { cursor: grabbing; }
+.cat-reorder-hint { font-size: 10px; color: var(--text3); padding: 0 8px 6px; }
+.nav-item.dragging, .mob-drawer-item.dragging { opacity: 0.45; }
+.nav-item.drag-over, .mob-drawer-item.drag-over { outline: 1px dashed var(--accent); background: var(--accent-bg); }
+.cat-move-btns { display: none; align-items: center; gap: 0; flex-shrink: 0; }
+.cat-move {
+  background: none; border: none; color: var(--text3); cursor: pointer;
+  font-size: 10px; padding: 4px 5px; line-height: 1; font-family: var(--font);
+}
+.cat-move:disabled { opacity: 0.25; cursor: default; }
+.cat-move:not(:disabled):hover { color: var(--text); }
+.task-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.1s; position: relative; }
 .task-card:hover .task-actions { opacity: 1; }
 .act-btn { background: none; border: none; cursor: pointer; font-size: 13px; padding: 3px 5px; color: var(--text3); border-radius: 4px; transition: all 0.1s; }
 .act-btn:hover { background: var(--surface2); color: var(--text); }
+.task-menu-wrap { position: relative; display: none; }
+.task-menu {
+  display: none; position: absolute; right: 0; top: 24px; z-index: 20;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  min-width: 120px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 4px;
+}
+.task-menu.open { display: block; }
+.task-menu button {
+  display: block; width: 100%; text-align: left; background: none; border: none;
+  color: var(--danger); font-family: var(--font); font-size: 13px; padding: 8px 10px;
+  border-radius: 6px; cursor: pointer;
+}
+.task-menu button:hover { background: var(--danger-bg); }
+.desk-delete { display: inline-flex; }
 
 /* Quick add */
 .quickadd { padding: 12px 20px; background: var(--surface); border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
@@ -347,8 +459,19 @@ textarea.form-input { resize: vertical; min-height: 70px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Toast */
-.toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: #fff; padding: 10px 16px; border-radius: var(--radius); font-size: 13px; z-index: 999; opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none; }
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  padding: 10px 16px; border-radius: var(--radius); font-size: 13px; z-index: 999;
+  opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; max-width: min(360px, calc(100vw - 32px));
+}
 .toast.show { opacity: 1; transform: translateY(0); }
+.toast-undo {
+  background: none; border: none; color: var(--accent); font-weight: 600;
+  font-family: var(--font); font-size: 13px; cursor: pointer; padding: 0;
+}
 
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
@@ -401,18 +524,24 @@ textarea.form-input { resize: vertical; min-height: 70px; }
   .app { flex-direction: column; overflow: hidden; }
   .main { flex: 1; min-height: 0; padding-bottom: 0; }
 
-  /* Compact topbar */
-  .topbar { padding: 10px 12px; gap: 8px; }
-  .topbar-title { font-size: 15px; }
-  .search-wrap { flex: 1; }
+  /* Compact topbar: title row, then full-width search */
+  .topbar { padding: 8px 12px; gap: 6px; flex-wrap: wrap; }
+  .topbar-title { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search-wrap { order: 10; flex: 1 0 100%; }
   .search-wrap input { width: 100%; min-width: 0; }
-  .sync-indicator { font-size: 10px; padding: 3px 6px; white-space: nowrap; }
+  .sync-indicator { font-size: 10px; padding: 2px 6px; white-space: nowrap; }
+  .user-avatar { width: 26px; height: 26px; }
 
   /* Hide filter bar priority label on mobile to save space */
   .filterbar { padding: 6px 12px; gap: 5px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .tips-wrap { padding: 8px 12px 2px; }
+  .tip-card { flex-basis: min(260px, 82vw); }
   .filterbar::-webkit-scrollbar { display: none; }
   .filterbar-label { display: none; }
   .sort-select { margin-left: 0; font-size: 11px; }
+  .expand-subs-btn { margin-left: 0; font-size: 11px; padding: 3px 8px; }
+  .cat-move-btns { display: flex; }
+  .task-sub { font-size: 13px; padding: 6px 0; }
 
   /* Task list — leave room for bottom nav + quick-add */
   .task-list { padding: 6px 12px; padding-bottom: 4px; }
@@ -421,8 +550,11 @@ textarea.form-input { resize: vertical; min-height: 70px; }
   .task-card { padding: 12px 10px; margin-bottom: 6px; }
   .task-title { font-size: 14px; white-space: normal; }
   .check-btn { width: 22px; height: 22px; min-width: 22px; }
-  /* Show task actions always on mobile (no hover) */
+  /* Safer mobile delete: overflow menu instead of a always-visible X */
   .task-actions { opacity: 1; }
+  .desk-delete { display: none; }
+  .task-menu-wrap { display: block; }
+  .toast { left: 12px; right: 12px; bottom: 76px; }
 
   /* Quick add — above bottom nav */
   .quickadd { padding: 8px 12px 8px; gap: 8px; border-top: 1px solid var(--border); }
@@ -544,35 +676,40 @@ textarea.form-input { resize: vertical; min-height: 70px; }
     <div class="auth-logo"><div class="logo-dot"></div> TaskFlow</div>
     <div class="auth-tagline">Your tasks, everywhere.</div>
 
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
-      <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
-    </div>
-
     <div class="auth-error" id="auth-error"></div>
     <div class="auth-message" id="auth-message"></div>
 
-    <div class="auth-field">
-      <label>Email</label>
-      <input type="email" id="auth-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')authSubmit()">
-    </div>
-    <div class="auth-field" id="auth-pw-field">
-      <label>Password</label>
-      <input type="password" id="auth-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')authSubmit()">
-    </div>
-
-    <button class="auth-submit" id="auth-submit-btn" onclick="authSubmit()">Sign In</button>
-
-    <div class="auth-divider">or</div>
-
-    <button class="auth-google" onclick="authGoogle()">
+    <button class="auth-google auth-google-pri" onclick="authGoogle()">
       <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Continue with Google
     </button>
+    <div class="auth-recommended">Recommended</div>
 
-    <div class="auth-footer">
-      <span id="auth-footer-text">Don't have an account? <a onclick="switchAuthTab('signup')">Sign up</a></span>
-      <a id="auth-forgot" onclick="authForgot()">Forgot password?</a>
+    <div class="auth-divider">or</div>
+
+    <button type="button" class="auth-email-toggle" id="auth-email-toggle" onclick="toggleAuthEmail()">Use email instead</button>
+
+    <div class="auth-email-section" id="auth-email-section">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')authSubmit()">
+      </div>
+      <div class="auth-field" id="auth-pw-field">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')authSubmit()">
+      </div>
+
+      <button class="auth-submit" id="auth-submit-btn" onclick="authSubmit()">Sign In</button>
+
+      <div class="auth-footer">
+        <span id="auth-footer-text">Don't have an account? <a onclick="switchAuthTab('signup')">Sign up</a></span>
+        <a id="auth-forgot" onclick="authForgot()">Forgot password?</a>
+      </div>
     </div>
   </div>
 </div>
@@ -582,8 +719,8 @@ textarea.form-input { resize: vertical; min-height: 70px; }
     <div class="sidebar-logo"><div class="logo-dot"></div> TaskFlow</div>
     <div class="sidebar-section">
       <div class="sidebar-label">Views</div>
-      <div class="nav-item" data-view="all" onclick="setView('all')"><span class="nav-icon">⊞</span> All Tasks <span class="nav-count" id="cnt-all">0</span></div>
-      <div class="nav-item active" data-view="today" onclick="setView('today')"><span class="nav-icon">○</span> Today <span class="nav-count" id="cnt-today">0</span></div>
+      <div class="nav-item active" data-view="all" onclick="setView('all')"><span class="nav-icon">⊞</span> All Tasks <span class="nav-count" id="cnt-all">0</span></div>
+      <div class="nav-item" data-view="today" onclick="setView('today')"><span class="nav-icon">○</span> Today <span class="nav-count" id="cnt-today">0</span></div>
       <div class="nav-item" data-view="starred" onclick="setView('starred')"><span class="nav-icon">★</span> Starred <span class="nav-count" id="cnt-starred">0</span></div>
       <div class="nav-item" data-view="top5" onclick="setView('top5')"><span class="nav-icon">↑</span> Up Next 5</div>
       <div class="nav-item" data-view="top10" onclick="setView('top10')"><span class="nav-icon">↑</span> Up Next 10</div>
@@ -593,6 +730,7 @@ textarea.form-input { resize: vertical; min-height: 70px; }
     <div class="cat-divider"></div>
     <div class="sidebar-section">
       <div class="sidebar-label">Categories</div>
+      <div class="cat-reorder-hint">Drag the handle to reorder</div>
       <div id="cat-nav"></div>
       <div class="add-cat" onclick="showAddCat()">+ add category</div>
     </div>
@@ -631,6 +769,7 @@ textarea.form-input { resize: vertical; min-height: 70px; }
       <button class="chip" data-pf="2" onclick="togglePF(2)">P2 High</button>
       <button class="chip" data-pf="3" onclick="togglePF(3)">P3 Normal</button>
       <button class="chip" data-pf="4" onclick="togglePF(4)">P4 Low</button>
+      <button type="button" class="chip expand-subs-btn" id="expand-subs-btn" onclick="toggleExpandAllSubtasks()" title="Show or hide subtasks on every task">+ Subtasks</button>
       <select class="sort-select" id="sort-sel" onchange="render()">
         <option value="created">Sort: Date Added</option>
         <option value="priority" selected>Sort: Priority</option>
@@ -640,10 +779,18 @@ textarea.form-input { resize: vertical; min-height: 70px; }
       </select>
     </div>
 
+    <div class="tips-wrap" id="tips-wrap">
+      <div class="tips-header">
+        <div class="tips-title">Getting started</div>
+        <button type="button" class="tips-hide" onclick="dismissAllTips()">Hide tips</button>
+      </div>
+      <div class="tips-list" id="tips-list"></div>
+    </div>
+
     <div class="task-list" id="task-list"><div class="loading"><div class="spinner"></div> Loading tasks...</div></div>
 
     <div class="quickadd">
-      <input class="quick-input" id="quick-input" placeholder="Quick add — type task name and press Enter (assigns to first category, P4)" onkeydown="quickAdd(event)">
+      <input class="quick-input" id="quick-input" placeholder="Quick add — type task name and press Enter (P4)" onkeydown="quickAdd(event)">
       <button class="btn-add" onclick="openNew()">+ New Task</button>
     </div>
   </div>
@@ -692,6 +839,7 @@ textarea.form-input { resize: vertical; min-height: 70px; }
   <div class="mob-drawer-divider"></div>
   <div class="mob-drawer-section">
     <div class="mob-drawer-label">Categories</div>
+    <div class="cat-reorder-hint">Drag or use arrows to reorder</div>
     <div id="mob-cat-nav"></div>
     <div class="mob-drawer-item" onclick="closeMobDrawer();showAddCat()">
       <span class="mob-drawer-icon">+</span> Add category
@@ -772,9 +920,12 @@ textarea.form-input { resize: vertical; min-height: 70px; }
         <button class="btn-sec" onclick="addSubtask()">Add</button>
       </div>
     </div>
-    <div class="form-footer">
-      <button class="btn-sec" onclick="closeModal()">Cancel</button>
-      <button class="btn-pri" id="save-task-btn" onclick="saveTask()">Save Task</button>
+    <div class="form-footer" style="justify-content:space-between">
+      <button class="btn-danger" id="task-delete-btn" onclick="deleteTask(state.editId)" style="display:none">Delete</button>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button class="btn-sec" onclick="closeModal()">Cancel</button>
+        <button class="btn-pri" id="save-task-btn" onclick="saveTask()">Save Task</button>
+      </div>
     </div>
   </div>
 </div>
@@ -821,6 +972,10 @@ textarea.form-input { resize: vertical; min-height: 70px; }
         </button>
       </div>
     </div>
+    <div class="settings-section">
+      <div class="settings-section-title">Tips</div>
+      <button class="btn-sec" type="button" onclick="showTipsAgain()">Show tips again</button>
+    </div>
     <div class="form-footer">
       <button class="btn-sec" onclick="closeSettings()">Close</button>
     </div>
@@ -835,36 +990,322 @@ const SUPA_URL = 'https://vjrxzxypctkecfzlwnjs.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqcnh6eHlwY3RrZWNmemx3bmpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3MDA2NTQsImV4cCI6MjA5MzI3NjY1NH0.N6FDP9a9jMP3Cx2lR3a5IGY5_ubl0S57_7o4pve_IvU';
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 
-let state = { tasks: [], cats: [], view: 'today', priFilter: [], editId: null, formPrio: 4, formSubtasks: [] };
+let state = { tasks: [], cats: [], view: 'all', priFilter: [], editId: null, formPrio: 4, formSubtasks: [] };
+
+function queueCount() {
+  try { return loadWriteQueue().length; } catch (e) { return 0; }
+}
 
 function setSyncStatus(s) {
   const el = document.getElementById('sync-status');
-  el.textContent = s === 'syncing' ? '⟳ syncing' : s === 'error' ? '⚠ error' : '✓ synced';
-  el.className = 'sync-indicator' + (s === 'syncing' ? ' syncing' : s === 'error' ? ' error' : '');
+  const pending = queueCount();
+  if (s === 'syncing') {
+    el.textContent = '⟳ syncing';
+    el.className = 'sync-indicator syncing';
+    return;
+  }
+  if (s === 'error') {
+    el.textContent = pending ? '⚠ error · ' + pending + ' pending' : '⚠ error';
+    el.className = 'sync-indicator error';
+    return;
+  }
+  if (!navigator.onLine) {
+    el.textContent = pending ? 'offline · ' + pending + ' pending' : 'offline';
+    el.className = 'sync-indicator offline';
+    return;
+  }
+  if (pending) {
+    el.textContent = pending + ' pending';
+    el.className = 'sync-indicator pending';
+    return;
+  }
+  el.textContent = '✓ synced';
+  el.className = 'sync-indicator';
 }
 
-function showToast(msg) {
+let _toastTimer = null;
+function showToast(msg, undoFn) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.innerHTML = '';
+  const span = document.createElement('span');
+  span.textContent = msg;
+  t.appendChild(span);
+  if (undoFn) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-undo';
+    btn.textContent = 'Undo';
+    btn.onclick = () => { t.classList.remove('show'); undoFn(); };
+    t.appendChild(btn);
+    t.style.pointerEvents = 'auto';
+  } else {
+    t.style.pointerEvents = 'none';
+  }
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), undoFn ? 5000 : 2500);
+}
+
+function sortCatsInPlace() {
+  state.cats.sort((a, b) => {
+    const ao = Number.isFinite(a.sort_order) ? a.sort_order : 0;
+    const bo = Number.isFinite(b.sort_order) ? b.sort_order : 0;
+    if (ao !== bo) return ao - bo;
+    return String(a.created_at || '').localeCompare(String(b.created_at || ''));
+  });
+}
+
+async function loadCategories() {
+  let res = await sb.from('categories').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+  if (res.error && /sort_order/i.test(res.error.message || '')) {
+    res = await sb.from('categories').select('*').order('created_at');
+  }
+  return res;
+}
+
+function cacheKey() {
+  return currentUser?.id ? 'tf-cache-' + currentUser.id : null;
+}
+function queueStorageKey() {
+  return currentUser?.id ? 'tf-queue-' + currentUser.id : null;
+}
+function viewStorageKey() {
+  return currentUser?.id ? 'tf-view-' + currentUser.id : null;
+}
+
+function saveLocalCache() {
+  const key = cacheKey();
+  if (!key) return;
+  try {
+    localStorage.setItem(key, JSON.stringify({ cats: state.cats, tasks: state.tasks }));
+  } catch (e) {}
+}
+function restoreLocalCache() {
+  const key = cacheKey();
+  if (!key) return false;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    state.cats = parsed.cats || [];
+    state.tasks = parsed.tasks || [];
+    sortCatsInPlace();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function loadWriteQueue() {
+  const key = queueStorageKey();
+  if (!key) return [];
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+function saveWriteQueue(q) {
+  const key = queueStorageKey();
+  if (!key) return;
+  localStorage.setItem(key, JSON.stringify(q));
+}
+
+function isNetworkFailure(err) {
+  if (!navigator.onLine) return true;
+  const msg = String((err && (err.message || err.msg || err.error_description)) || err || '');
+  return /failed to fetch|networkerror|network request failed|load failed|fetch|offline|timeout/i.test(msg);
+}
+
+function enqueueWrite(item) {
+  if (!currentUser?.id) return;
+  const q = loadWriteQueue();
+  q.push({
+    ...item,
+    user_id: currentUser.id,
+    queued_at: Date.now()
+  });
+  saveWriteQueue(q);
+  saveLocalCache();
+  setSyncStatus('pending');
+}
+
+function applyQueueToState() {
+  const q = loadWriteQueue();
+  q.forEach(item => {
+    if (item.user_id && currentUser?.id && item.user_id !== currentUser.id) return;
+    if (item.table === 'tasks') {
+      if (item.op === 'insert') {
+        if (!state.tasks.some(t => t.id === item.rowId)) state.tasks.push({ ...item.payload });
+      } else if (item.op === 'update') {
+        const idx = state.tasks.findIndex(t => t.id === item.rowId);
+        if (idx >= 0) state.tasks[idx] = { ...state.tasks[idx], ...item.payload };
+      } else if (item.op === 'delete') {
+        state.tasks = state.tasks.filter(t => t.id !== item.rowId);
+      }
+    } else if (item.table === 'categories') {
+      if (item.op === 'insert') {
+        if (!state.cats.some(c => c.id === item.rowId)) state.cats.push({ ...item.payload });
+      } else if (item.op === 'update') {
+        const cat = state.cats.find(c => c.id === item.rowId);
+        if (cat) Object.assign(cat, item.payload);
+      } else if (item.op === 'delete') {
+        state.cats = state.cats.filter(c => c.id !== item.rowId);
+        state.tasks.forEach(t => { if (t.category_id === item.rowId) t.category_id = null; });
+      }
+    }
+  });
+  sortCatsInPlace();
+}
+
+async function replayQueueItem(item) {
+  if (!currentUser?.id || item.user_id !== currentUser.id) return;
+  if (item.table === 'tasks') {
+    if (item.op === 'insert') {
+      const payload = { ...item.payload, user_id: currentUser.id };
+      const { error } = await sb.from('tasks').insert([payload]);
+      if (error && !/duplicate|already exists/i.test(error.message || '')) throw error;
+    } else if (item.op === 'update') {
+      const { error } = await sb.from('tasks').update(item.payload).eq('id', item.rowId);
+      if (error) throw error;
+    } else if (item.op === 'delete') {
+      const { error } = await sb.from('tasks').delete().eq('id', item.rowId);
+      if (error) throw error;
+    }
+  } else if (item.table === 'categories') {
+    if (item.op === 'insert') {
+      const payload = { ...item.payload, user_id: currentUser.id };
+      const { error } = await sb.from('categories').insert([payload]);
+      if (error && !/duplicate|already exists/i.test(error.message || '')) throw error;
+    } else if (item.op === 'update') {
+      const { error } = await sb.from('categories').update(item.payload).eq('id', item.rowId).eq('user_id', currentUser.id);
+      if (error) throw error;
+    } else if (item.op === 'delete') {
+      const { error } = await sb.from('categories').delete().eq('id', item.rowId).eq('user_id', currentUser.id);
+      if (error) throw error;
+    }
+  }
+}
+
+let _flushBusy = false;
+async function flushWriteQueue() {
+  if (_flushBusy || !navigator.onLine || !currentUser?.id) return;
+  _flushBusy = true;
+  setSyncStatus('syncing');
+  try {
+    let q = loadWriteQueue();
+    while (q.length) {
+      const item = q[0];
+      try {
+        await replayQueueItem(item);
+        q.shift();
+        saveWriteQueue(q);
+      } catch (e) {
+        if (isNetworkFailure(e)) break;
+        // Last write wins: keep going only for network issues. Other errors stay queued so edits are not lost.
+        setSyncStatus('error');
+        showToast('Could not sync a pending change: ' + (e.message || e));
+        _flushBusy = false;
+        return;
+      }
+    }
+    setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+  } finally {
+    _flushBusy = false;
+  }
+}
+
+async function runOrQueue(writeFn, queueItem) {
+  if (!navigator.onLine) {
+    enqueueWrite(queueItem);
+    return { queued: true };
+  }
+  try {
+    const result = await writeFn();
+    if (result && result.error) {
+      if (isNetworkFailure(result.error)) {
+        enqueueWrite(queueItem);
+        return { queued: true };
+      }
+      return result;
+    }
+    if (loadWriteQueue().length) flushWriteQueue();
+    return result || {};
+  } catch (e) {
+    if (isNetworkFailure(e)) {
+      enqueueWrite(queueItem);
+      return { queued: true };
+    }
+    throw e;
+  }
+}
+
+function persistLastView() {
+  const key = viewStorageKey();
+  if (key) localStorage.setItem(key, state.view);
+}
+function restoreLastView() {
+  const key = viewStorageKey();
+  const saved = key ? localStorage.getItem(key) : null;
+  const known = ['all', 'today', 'starred', 'top5', 'top10', 'top15', 'completed'];
+  if (!saved) { state.view = 'all'; return; }
+  if (saved.startsWith('cat-')) {
+    state.view = state.cats.some(c => c.id === saved.slice(4)) ? saved : 'all';
+    return;
+  }
+  state.view = known.includes(saved) ? saved : 'all';
+}
+
+function currentViewCatId() {
+  return state.view.startsWith('cat-') ? state.view.slice(4) : null;
+}
+function quickAddCatId() {
+  return currentViewCatId() || state.cats[0]?.id || null;
+}
+function syncQuickAddPlaceholder() {
+  const inp = document.getElementById('quick-input');
+  if (!inp) return;
+  const catId = currentViewCatId();
+  const catName = catId ? getCatName(catId) : '';
+  inp.placeholder = catName
+    ? 'Quick add to ' + catName + ' — press Enter (P4)'
+    : 'Quick add — type task name and press Enter (assigns to first category, P4)';
 }
 
 async function loadData() {
   setSyncStatus('syncing');
   try {
+    if (!navigator.onLine) {
+      if (!restoreLocalCache()) throw new Error('Offline and no cached tasks on this device');
+      applyQueueToState();
+      setSyncStatus('offline');
+      render();
+      return;
+    }
+    await flushWriteQueue();
     const [catsRes, tasksRes] = await Promise.all([
-      sb.from('categories').select('*').order('created_at'),
+      loadCategories(),
       sb.from('tasks').select('*').order('created_at')
     ]);
     if (catsRes.error) throw catsRes.error;
     if (tasksRes.error) throw tasksRes.error;
     state.cats = catsRes.data || [];
+    sortCatsInPlace();
     state.tasks = tasksRes.data || [];
-    setSyncStatus('synced');
+    applyQueueToState();
+    saveLocalCache();
+    setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
   } catch(e) {
-    setSyncStatus('error');
-    showToast('Error loading data: ' + e.message);
+    if (restoreLocalCache()) {
+      applyQueueToState();
+      setSyncStatus(navigator.onLine ? 'error' : 'offline');
+      showToast('Showing cached tasks: ' + e.message);
+    } else {
+      setSyncStatus('error');
+      showToast('Error loading data: ' + e.message);
+    }
   }
   render();
 }
@@ -945,16 +1386,11 @@ function render() {
 
   document.querySelectorAll('.nav-item[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === state.view));
 
-  const catNav = document.getElementById('cat-nav');
-  catNav.innerHTML = state.cats.map(c => {
-    const cnt = state.tasks.filter(t=>!t.done && t.category_id===c.id).length;
-    const isActive = state.view === 'cat-' + c.id;
-    return `<div class="nav-item${isActive?' active':''}" onclick="setView('cat-${c.id}')">
-      <span class="nav-icon">◦</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
-      <span class="nav-count">${cnt}</span>
-      <span onclick="event.stopPropagation();showEditCat('${c.id}')" title="Rename" style="margin-left:4px;opacity:0.4;cursor:pointer;font-size:11px" onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0.4">✎</span>
-    </div>`;
-  }).join('');
+  renderCatNav();
+  syncExpandSubsBtn();
+  syncQuickAddPlaceholder();
+  const drawer = document.getElementById('mob-drawer');
+  if (drawer && drawer.classList.contains('open')) renderMobCatNav();
 
   const list = document.getElementById('task-list');
 
@@ -975,6 +1411,13 @@ function renderTaskList(tasks) {
     const subtasks = t.subtasks || [];
     const doneSub = subtasks.filter(s=>s.done).length;
     const catName = getCatName(t.category_id);
+    const expanded = isTaskSubsExpanded(t);
+    const subPct = subtasks.length ? Math.round((doneSub / subtasks.length) * 100) : 0;
+    const subsHtml = expanded ? `<div class="task-subs">${subtasks.map((s,i) =>
+      `<label class="task-sub${s.done?' done':''}" onclick="event.stopPropagation()">
+        <input type="checkbox" ${s.done?'checked':''} onchange="toggleSubtaskDone('${t.id}',${i})">
+        <span>${esc(s.title)}</span>
+      </label>`).join('')}</div>` : '';
     return `<div class="task-card${ov?' overdue':''}${t.done?' done':''}" onclick="openEdit('${t.id}')">
       <div class="check-btn${t.done?' done':''}" onclick="event.stopPropagation();toggleDone('${t.id}')"></div>
       <span class="star-icon${t.pinned?' starred':''}" onclick="event.stopPropagation();togglePin('${t.id}')" title="${t.pinned?'Unstar':'Star'}">${t.pinned?'★':'☆'}</span>
@@ -987,11 +1430,18 @@ function renderTaskList(tasks) {
           ${catName?`<span class="badge cat-badge">${esc(catName)}</span>`:''}
           ${due?`<span class="due-meta${ov?' overdue':td?' today':''}">📅 ${due}</span>`:''}
           ${t.recur?`<span class="recur-meta">↻ ${t.recur}</span>`:''}
-          ${subtasks.length?`<span class="sub-meta">☐ ${doneSub}/${subtasks.length}</span>`:''}
+          ${subtasks.length?`<span class="sub-meta" title="${expanded?'Hide subtasks':'Show subtasks'}" onclick="event.stopPropagation();toggleTaskSubtasks('${t.id}')">${expanded?'▾':'▸'} <span class="sub-bar" aria-hidden="true"><i style="width:${subPct}%"></i></span> ${doneSub}/${subtasks.length}</span>`:''}
         </div>
+        ${subsHtml}
       </div>
       <div class="task-actions">
-        <button class="act-btn" title="Delete" onclick="event.stopPropagation();deleteTask('${t.id}')">✕</button>
+        <button class="act-btn desk-delete" title="Delete" onclick="event.stopPropagation();deleteTask('${t.id}')">✕</button>
+        <div class="task-menu-wrap">
+          <button class="act-btn" title="More" onclick="toggleTaskMenu(event,'${t.id}')">⋯</button>
+          <div class="task-menu" id="menu-${t.id}">
+            <button type="button" onclick="event.stopPropagation();closeTaskMenus();deleteTask('${t.id}')">Delete</button>
+          </div>
+        </div>
       </div>
     </div>`;
   }).join('');
@@ -1000,6 +1450,7 @@ function renderTaskList(tasks) {
 function esc(s) { const d = document.createElement('div'); d.textContent = s||''; return d.innerHTML; }
 function setView(v) {
   state.view = v;
+  persistLastView();
   render();
   // Sync mobile bottom nav active state
   const mobViews = ['all', 'today', 'starred'];
@@ -1009,6 +1460,193 @@ function setView(v) {
   });
   const moreEl = document.getElementById('mobnav-more');
   if (moreEl) moreEl.classList.toggle('active', !mobViews.includes(v));
+}
+
+let expandAllSubtasks = localStorage.getItem('tf-expand-subtasks') === '1';
+const expandedSubtaskIds = new Set();
+const collapsedSubtaskIds = new Set();
+
+function isTaskSubsExpanded(t) {
+  const subtasks = t.subtasks || [];
+  if (!subtasks.length) return false;
+  if (collapsedSubtaskIds.has(t.id)) return false;
+  if (expandedSubtaskIds.has(t.id)) return true;
+  return expandAllSubtasks;
+}
+
+function syncExpandSubsBtn() {
+  const btn = document.getElementById('expand-subs-btn');
+  if (!btn) return;
+  btn.classList.toggle('on', expandAllSubtasks);
+  btn.textContent = expandAllSubtasks ? '− Subtasks' : '+ Subtasks';
+  btn.title = expandAllSubtasks ? 'Hide subtasks on every task' : 'Show subtasks on every task';
+}
+
+function toggleExpandAllSubtasks() {
+  expandAllSubtasks = !expandAllSubtasks;
+  localStorage.setItem('tf-expand-subtasks', expandAllSubtasks ? '1' : '0');
+  expandedSubtaskIds.clear();
+  collapsedSubtaskIds.clear();
+  render();
+}
+
+function toggleTaskSubtasks(id) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  if (isTaskSubsExpanded(t)) {
+    expandedSubtaskIds.delete(id);
+    if (expandAllSubtasks) collapsedSubtaskIds.add(id);
+  } else {
+    collapsedSubtaskIds.delete(id);
+    expandedSubtaskIds.add(id);
+  }
+  render();
+}
+
+async function toggleSubtaskDone(taskId, index) {
+  const t = state.tasks.find(x => x.id === taskId);
+  if (!t || !Array.isArray(t.subtasks) || !t.subtasks[index]) return;
+  t.subtasks[index] = { ...t.subtasks[index], done: !t.subtasks[index].done };
+  render();
+  saveLocalCache();
+  setSyncStatus('syncing');
+  const result = await runOrQueue(
+    () => sb.from('tasks').update({ subtasks: t.subtasks }).eq('id', taskId),
+    { table: 'tasks', op: 'update', rowId: taskId, payload: { subtasks: t.subtasks } }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error saving: ' + result.error.message); return; }
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+}
+
+function catMoveButtons(id, index) {
+  const last = state.cats.length - 1;
+  return `<span class="cat-move-btns" onclick="event.stopPropagation()">
+    <button type="button" class="cat-move" title="Move up" ${index===0?'disabled':''} onclick="moveCat('${id}',-1)">▲</button>
+    <button type="button" class="cat-move" title="Move down" ${index===last?'disabled':''} onclick="moveCat('${id}',1)">▼</button>
+  </span>`;
+}
+
+function renderCatNav() {
+  const catNav = document.getElementById('cat-nav');
+  if (!catNav) return;
+  catNav.innerHTML = state.cats.map((c, i) => {
+    const cnt = state.tasks.filter(t=>!t.done && t.category_id===c.id).length;
+    const isActive = state.view === 'cat-' + c.id;
+    return `<div class="nav-item${isActive?' active':''}" data-cat-id="${c.id}" onclick="if(!_catDragMoved)setView('cat-${c.id}')">
+      <span class="cat-handle" title="Drag to reorder" onpointerdown="onCatDragStart(event,'${c.id}')">⋮⋮</span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
+      <span class="nav-count">${cnt}</span>
+      <span onclick="event.stopPropagation();showEditCat('${c.id}')" title="Rename" style="margin-left:4px;opacity:0.4;cursor:pointer;font-size:11px" onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0.4">✎</span>
+    </div>`;
+  }).join('');
+}
+
+function renderMobCatNav() {
+  const catNav = document.getElementById('mob-cat-nav');
+  if (!catNav) return;
+  catNav.innerHTML = state.cats.map((c, i) => {
+    const cnt = state.tasks.filter(t => !t.done && t.category_id === c.id).length;
+    const isActive = state.view === 'cat-' + c.id;
+    return `<div class="mob-drawer-item${isActive ? ' active' : ''}" data-cat-id="${c.id}" onclick="if(!_catDragMoved)mobNavDrawer('cat-${c.id}')">
+      <span class="cat-handle" title="Drag to reorder" onpointerdown="onCatDragStart(event,'${c.id}')">⋮⋮</span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
+      ${catMoveButtons(c.id, i)}
+      <span onclick="event.stopPropagation();closeMobDrawer();showEditCat('${c.id}')" style="padding:4px 6px;opacity:0.5;font-size:13px">✎</span>
+      <span class="mob-drawer-count">${cnt}</span>
+    </div>`;
+  }).join('');
+}
+
+let _catDrag = null;
+let _catDragMoved = false;
+
+function onCatDragStart(e, id) {
+  if (e.button && e.button !== 0) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const handle = e.currentTarget;
+  handle.setPointerCapture(e.pointerId);
+  _catDrag = { id, startY: e.clientY, pointerId: e.pointerId };
+  _catDragMoved = false;
+  const row = handle.closest('[data-cat-id]');
+  if (row) row.classList.add('dragging');
+  handle.addEventListener('pointermove', onCatDragMove);
+  handle.addEventListener('pointerup', onCatDragEnd);
+  handle.addEventListener('pointercancel', onCatDragEnd);
+}
+
+function catRowFromPoint(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el ? el.closest('[data-cat-id]') : null;
+}
+
+function onCatDragMove(e) {
+  if (!_catDrag || e.pointerId !== _catDrag.pointerId) return;
+  if (Math.abs(e.clientY - _catDrag.startY) > 4) _catDragMoved = true;
+  const row = catRowFromPoint(e.clientX, e.clientY);
+  document.querySelectorAll('[data-cat-id]').forEach(r => {
+    r.classList.toggle('drag-over', !!(row && r === row && r.dataset.catId !== _catDrag.id));
+  });
+}
+
+async function onCatDragEnd(e) {
+  const handle = e.currentTarget;
+  handle.removeEventListener('pointermove', onCatDragMove);
+  handle.removeEventListener('pointerup', onCatDragEnd);
+  handle.removeEventListener('pointercancel', onCatDragEnd);
+  document.querySelectorAll('[data-cat-id]').forEach(r => r.classList.remove('dragging', 'drag-over'));
+  const drag = _catDrag;
+  _catDrag = null;
+  if (!drag) return;
+  const row = catRowFromPoint(e.clientX, e.clientY);
+  if (_catDragMoved && row && row.dataset.catId && row.dataset.catId !== drag.id) {
+    await reorderCats(drag.id, row.dataset.catId);
+  }
+  setTimeout(() => { _catDragMoved = false; }, 0);
+}
+
+async function reorderCats(fromId, toId) {
+  const from = state.cats.findIndex(c => c.id === fromId);
+  const to = state.cats.findIndex(c => c.id === toId);
+  if (from < 0 || to < 0 || from === to) return;
+  const [item] = state.cats.splice(from, 1);
+  state.cats.splice(to, 0, item);
+  render();
+  await persistCatOrder();
+}
+
+async function moveCat(id, dir) {
+  const i = state.cats.findIndex(c => c.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= state.cats.length) return;
+  const tmp = state.cats[i];
+  state.cats[i] = state.cats[j];
+  state.cats[j] = tmp;
+  render();
+  await persistCatOrder();
+}
+
+async function persistCatOrder() {
+  if (!currentUser?.id) return;
+  setSyncStatus('syncing');
+  try {
+    for (let i = 0; i < state.cats.length; i++) {
+      const c = state.cats[i];
+      c.sort_order = i;
+      const result = await runOrQueue(
+        () => sb.from('categories').update({ sort_order: i }).eq('id', c.id).eq('user_id', currentUser.id),
+        { table: 'categories', op: 'update', rowId: c.id, payload: { sort_order: i } }
+      );
+      if (result.error) throw result.error;
+    }
+    saveLocalCache();
+    setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+  } catch (e) {
+    setSyncStatus('error');
+    const msg = e && e.message ? e.message : String(e);
+    if (/sort_order/i.test(msg)) showToast('Category order needs the sort_order column — see the migration SQL');
+    else showToast('Could not save category order: ' + msg);
+  }
 }
 
 function togglePF(p) {
@@ -1024,11 +1662,15 @@ async function toggleDone(id) {
   const newDone = !t.done;
   t.done = newDone;
   render();
+  saveLocalCache();
   setSyncStatus('syncing');
-  const { error } = await sb.from('tasks').update({ done: newDone }).eq('id', id);
-  if (error) { setSyncStatus('error'); showToast('Error saving: ' + error.message); return; }
+  const result = await runOrQueue(
+    () => sb.from('tasks').update({ done: newDone }).eq('id', id),
+    { table: 'tasks', op: 'update', rowId: id, payload: { done: newDone } }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error saving: ' + result.error.message); return; }
   if (newDone && t.recur) await createRecurringTask(t);
-  setSyncStatus('synced');
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
 }
 
 async function createRecurringTask(t) {
@@ -1040,9 +1682,17 @@ async function createRecurringTask(t) {
   else if (t.recur==='biweekly') d.setDate(d.getDate()+14);
   else if (t.recur==='monthly') d.setMonth(d.getMonth()+1);
   else if (t.recur==='yearly') d.setFullYear(d.getFullYear()+1);
-  const newTask = { title: t.title, category_id: t.category_id, priority: t.priority, due_date: d.toISOString().slice(0,10), due_time: t.due_time, recur: t.recur, notes: t.notes, pinned: t.pinned, done: false, subtasks: (t.subtasks||[]).map(s=>({...s,done:false})), user_id: currentUser?.id };
-  const { data, error } = await sb.from('tasks').insert([newTask]).select();
-  if (!error && data) { state.tasks.push(data[0]); render(); showToast('Recurring task scheduled'); }
+  const newTask = { id: crypto.randomUUID(), title: t.title, category_id: t.category_id, priority: t.priority, due_date: d.toISOString().slice(0,10), due_time: t.due_time, recur: t.recur, notes: t.notes, pinned: t.pinned, done: false, subtasks: (t.subtasks||[]).map(s=>({...s,done:false})), user_id: currentUser?.id };
+  const result = await runOrQueue(
+    () => sb.from('tasks').insert([newTask]).select(),
+    { table: 'tasks', op: 'insert', rowId: newTask.id, payload: newTask }
+  );
+  if (result.error) { showToast('Error scheduling recurring task: ' + result.error.message); return; }
+  const saved = result.data && result.data[0] ? result.data[0] : newTask;
+  if (!state.tasks.some(x => x.id === saved.id)) state.tasks.push(saved);
+  saveLocalCache();
+  render();
+  showToast(result.queued ? 'Recurring task queued offline' : 'Recurring task scheduled');
 }
 
 async function togglePin(id) {
@@ -1050,17 +1700,67 @@ async function togglePin(id) {
   if (!t) return;
   t.pinned = !t.pinned;
   render();
+  saveLocalCache();
   setSyncStatus('syncing');
-  const { error } = await sb.from('tasks').update({ pinned: t.pinned }).eq('id', id);
-  if (error) { setSyncStatus('error'); showToast('Error saving'); } else setSyncStatus('synced');
+  const result = await runOrQueue(
+    () => sb.from('tasks').update({ pinned: t.pinned }).eq('id', id),
+    { table: 'tasks', op: 'update', rowId: id, payload: { pinned: t.pinned } }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error saving'); } else setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+}
+
+function closeTaskMenus() {
+  document.querySelectorAll('.task-menu.open').forEach(el => el.classList.remove('open'));
+}
+function toggleTaskMenu(e, id) {
+  e.stopPropagation();
+  const menu = document.getElementById('menu-' + id);
+  const open = menu && !menu.classList.contains('open');
+  closeTaskMenus();
+  if (menu && open) menu.classList.add('open');
+}
+document.addEventListener('click', () => closeTaskMenus());
+
+async function persistTaskDelete(id) {
+  setSyncStatus('syncing');
+  const result = await runOrQueue(
+    () => sb.from('tasks').delete().eq('id', id),
+    { table: 'tasks', op: 'delete', rowId: id, payload: {} }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error deleting'); return false; }
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+  return true;
+}
+
+async function persistTaskInsert(task) {
+  const payload = { ...task, user_id: currentUser?.id };
+  const result = await runOrQueue(
+    () => sb.from('tasks').insert([payload]).select(),
+    { table: 'tasks', op: 'insert', rowId: payload.id, payload }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Could not restore task'); return false; }
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+  return true;
 }
 
 async function deleteTask(id) {
-  state.tasks = state.tasks.filter(t=>t.id!==id);
+  if (!id) return;
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  if (!confirm('Delete this task?')) return;
+  const snapshot = JSON.parse(JSON.stringify(t));
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  closeModal();
+  closeTaskMenus();
+  saveLocalCache();
   render();
-  setSyncStatus('syncing');
-  const { error } = await sb.from('tasks').delete().eq('id', id);
-  if (error) { setSyncStatus('error'); showToast('Error deleting'); } else { setSyncStatus('synced'); showToast('Task deleted'); }
+  await persistTaskDelete(id);
+  showToast('Task deleted', async () => {
+    if (!state.tasks.some(x => x.id === snapshot.id)) state.tasks.push(snapshot);
+    saveLocalCache();
+    render();
+    await persistTaskInsert(snapshot);
+  });
 }
 
 function openNew() {
@@ -1072,7 +1772,9 @@ function openNew() {
   document.getElementById('f-due-time').value = '';
   document.getElementById('f-recur').value = '';
   setFormPin(false);
-  fillCatSelect(null); selPrio(4); renderSubtasks();
+  fillCatSelect(currentViewCatId()); selPrio(4); renderSubtasks();
+  const delBtn = document.getElementById('task-delete-btn');
+  if (delBtn) delBtn.style.display = 'none';
   document.getElementById('task-modal').style.display = 'flex';
   setTimeout(()=>document.getElementById('f-title').focus(), 60);
 }
@@ -1089,6 +1791,8 @@ function openEdit(id) {
   document.getElementById('f-recur').value = t.recur||'';
   setFormPin(!!t.pinned);
   fillCatSelect(t.category_id); selPrio(t.priority); renderSubtasks();
+  const delBtn = document.getElementById('task-delete-btn');
+  if (delBtn) delBtn.style.display = 'inline-block';
   document.getElementById('task-modal').style.display = 'flex';
 }
 
@@ -1157,39 +1861,50 @@ async function saveTask() {
     if (state.editId) {
       // Do not chain .select() on UPDATE — RETURNING after update hung the UI.
       // Omit user_id on update (insert-only) so RLS/WITH CHECK cannot stall the PATCH.
-      const { error } = await withTimeout(
-        sb.from('tasks').update(payload).eq('id', state.editId),
-        10000
+      const result = await runOrQueue(
+        () => withTimeout(sb.from('tasks').update(payload).eq('id', state.editId), 10000),
+        { table: 'tasks', op: 'update', rowId: state.editId, payload }
       );
-      if (error) { setSyncStatus('error'); showToast('Error saving: ' + error.message); return; }
-      const { data, error: readErr } = await withTimeout(
-        sb.from('tasks').select('*').eq('id', state.editId).maybeSingle(),
-        8000
-      );
-      if (readErr) { setSyncStatus('error'); showToast('Error saving: ' + readErr.message); return; }
-      if (!data) {
-        setSyncStatus('error');
-        showToast('Error saving: update returned no row');
-        return;
+      if (result.error) { setSyncStatus('error'); showToast('Error saving: ' + result.error.message); return; }
+      if (result.queued) {
+        const idx = state.tasks.findIndex(t=>t.id===state.editId);
+        if (idx>=0) state.tasks[idx] = { ...state.tasks[idx], ...payload };
+        saved = state.tasks[idx];
+      } else {
+        const { data, error: readErr } = await withTimeout(
+          sb.from('tasks').select('*').eq('id', state.editId).maybeSingle(),
+          8000
+        );
+        if (readErr) { setSyncStatus('error'); showToast('Error saving: ' + readErr.message); return; }
+        if (!data) {
+          setSyncStatus('error');
+          showToast('Error saving: update returned no row');
+          return;
+        }
+        const idx = state.tasks.findIndex(t=>t.id===state.editId);
+        if (idx>=0) state.tasks[idx] = { ...state.tasks[idx], ...data };
+        saved = data;
       }
-      const idx = state.tasks.findIndex(t=>t.id===state.editId);
-      if (idx>=0) state.tasks[idx] = { ...state.tasks[idx], ...data };
-      saved = data;
     } else {
-      const { data, error } = await withTimeout(
-        sb.from('tasks').insert([payload]).select(),
-        10000
+      payload.id = crypto.randomUUID();
+      const result = await runOrQueue(
+        () => withTimeout(sb.from('tasks').insert([payload]).select(), 10000),
+        { table: 'tasks', op: 'insert', rowId: payload.id, payload }
       );
-      if (error) { setSyncStatus('error'); showToast('Error saving: ' + error.message); return; }
-      if (data) { state.tasks.push(data[0]); saved = data[0]; }
+      if (result.error) { setSyncStatus('error'); showToast('Error saving: ' + result.error.message); return; }
+      saved = result.data && result.data[0] ? result.data[0] : payload;
+      if (!state.tasks.some(t => t.id === saved.id)) state.tasks.push(saved);
     }
-    setSyncStatus('synced');
+    saveLocalCache();
+    setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
     const visible = saved && getFiltered().some(t => t.id === saved.id);
     closeModal();
     render();
     if (saved && !visible) {
       const catName = saved.category_id ? getCatName(saved.category_id) : '';
       showToast('Saved — find it in ' + (catName || 'All Tasks'));
+    } else if (loadWriteQueue().length) {
+      showToast('Saved offline — will sync when you reconnect');
     }
     checkNotification(payload);
   } catch (e) {
@@ -1207,13 +1922,19 @@ async function quickAdd(e) {
   if (e.key !== 'Enter') return;
   const v = document.getElementById('quick-input').value.trim();
   if (!v) return;
-  const catId = state.cats[0]?.id || null;
+  const catId = quickAddCatId();
   document.getElementById('quick-input').value = '';
   setSyncStatus('syncing');
-  const { data, error } = await sb.from('tasks').insert([{ title: v, category_id: catId, priority: 4, done: false, pinned: false, subtasks: [], user_id: currentUser?.id }]).select();
-  if (error) { setSyncStatus('error'); showToast('Error: ' + error.message); return; }
-  if (data) state.tasks.push(data[0]);
-  setSyncStatus('synced');
+  const payload = { id: crypto.randomUUID(), title: v, category_id: catId, priority: 4, done: false, pinned: false, subtasks: [], user_id: currentUser?.id };
+  const result = await runOrQueue(
+    () => sb.from('tasks').insert([payload]).select(),
+    { table: 'tasks', op: 'insert', rowId: payload.id, payload }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error: ' + result.error.message); return; }
+  const saved = result.data && result.data[0] ? result.data[0] : payload;
+  if (!state.tasks.some(t => t.id === saved.id)) state.tasks.push(saved);
+  saveLocalCache();
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
   render();
 }
 
@@ -1252,21 +1973,40 @@ function showEditCat(id) {
 async function saveCat() {
   const v = document.getElementById('new-cat-input').value.trim();
   if (!v) return;
+  const editId = _editCatId;
   closeCatModal();
   setSyncStatus('syncing');
-  if (_editCatId) {
-    const { error } = await sb.from('categories').update({ name: v }).eq('id', _editCatId);
-    if (error) { setSyncStatus('error'); showToast('Error: ' + error.message); return; }
-    const cat = state.cats.find(c => c.id === _editCatId);
+  if (editId) {
+    const result = await runOrQueue(
+      () => sb.from('categories').update({ name: v }).eq('id', editId).eq('user_id', currentUser.id),
+      { table: 'categories', op: 'update', rowId: editId, payload: { name: v } }
+    );
+    if (result.error) { setSyncStatus('error'); showToast('Error: ' + result.error.message); return; }
+    const cat = state.cats.find(c => c.id === editId);
     if (cat) cat.name = v;
-    showToast('Category renamed');
+    showToast(result.queued ? 'Category rename queued offline' : 'Category renamed');
   } else {
-    const { data, error } = await sb.from('categories').insert([{ name: v, user_id: currentUser?.id }]).select();
-    if (error) { setSyncStatus('error'); showToast('Error: ' + error.message); return; }
-    if (data) state.cats.push(data[0]);
-    showToast('Category added');
+    const nextOrder = state.cats.reduce((m, c) => Math.max(m, Number.isFinite(c.sort_order) ? c.sort_order : -1), -1) + 1;
+    const payload = { id: crypto.randomUUID(), name: v, user_id: currentUser?.id, sort_order: nextOrder };
+    let result = await runOrQueue(
+      () => sb.from('categories').insert([payload]).select(),
+      { table: 'categories', op: 'insert', rowId: payload.id, payload }
+    );
+    if (result.error && /sort_order/i.test(result.error.message || '')) {
+      const fallback = { id: payload.id, name: v, user_id: currentUser?.id };
+      result = await runOrQueue(
+        () => sb.from('categories').insert([fallback]).select(),
+        { table: 'categories', op: 'insert', rowId: fallback.id, payload: fallback }
+      );
+    }
+    if (result.error) { setSyncStatus('error'); showToast('Error: ' + result.error.message); return; }
+    const saved = result.data && result.data[0] ? result.data[0] : payload;
+    if (!state.cats.some(c => c.id === saved.id)) state.cats.push(saved);
+    sortCatsInPlace();
+    showToast(result.queued ? 'Category queued offline' : 'Category added');
   }
-  setSyncStatus('synced');
+  saveLocalCache();
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
   render();
 }
 
@@ -1278,16 +2018,21 @@ async function deleteCat() {
     ? `Delete "${cat.name}"? The ${taskCount} task(s) in this category will become uncategorized.`
     : `Delete "${cat.name}"?`;
   if (!confirm(msg)) return;
+  const deletedId = _editCatId;
   closeCatModal();
   setSyncStatus('syncing');
-  const { error } = await sb.from('categories').delete().eq('id', _editCatId);
-  if (error) { setSyncStatus('error'); showToast('Error: ' + error.message); return; }
-  state.cats = state.cats.filter(c => c.id !== _editCatId);
+  const result = await runOrQueue(
+    () => sb.from('categories').delete().eq('id', deletedId).eq('user_id', currentUser.id),
+    { table: 'categories', op: 'delete', rowId: deletedId, payload: {} }
+  );
+  if (result.error) { setSyncStatus('error'); showToast('Error: ' + result.error.message); return; }
+  state.cats = state.cats.filter(c => c.id !== deletedId);
   // Uncategorize affected tasks locally
-  state.tasks.forEach(t => { if (t.category_id === _editCatId) t.category_id = null; });
-  if (state.view === 'cat-' + _editCatId) setView('all');
-  setSyncStatus('synced');
-  showToast('Category deleted');
+  state.tasks.forEach(t => { if (t.category_id === deletedId) t.category_id = null; });
+  if (state.view === 'cat-' + deletedId) setView('all');
+  saveLocalCache();
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
+  showToast(result.queued ? 'Category delete queued offline' : 'Category deleted');
   render();
 }
 
@@ -1432,16 +2177,38 @@ async function confirmImport() {
     if (t.category_name) {
       let cat = state.cats.find(c => c.name.toLowerCase() === t.category_name.toLowerCase());
       if (!cat) {
-        const { data } = await sb.from('categories').insert([{ name: t.category_name, user_id: currentUser?.id }]).select();
-        if (data) { state.cats.push(data[0]); cat = data[0]; }
+        const nextOrder = state.cats.reduce((m, c) => Math.max(m, Number.isFinite(c.sort_order) ? c.sort_order : -1), -1) + 1;
+        const catPayload = { id: crypto.randomUUID(), name: t.category_name, user_id: currentUser?.id, sort_order: nextOrder };
+        let catResult = await runOrQueue(
+          () => sb.from('categories').insert([catPayload]).select(),
+          { table: 'categories', op: 'insert', rowId: catPayload.id, payload: catPayload }
+        );
+        if (catResult.error && /sort_order/i.test(catResult.error.message || '')) {
+          const fallback = { id: catPayload.id, name: t.category_name, user_id: currentUser?.id };
+          catResult = await runOrQueue(
+            () => sb.from('categories').insert([fallback]).select(),
+            { table: 'categories', op: 'insert', rowId: fallback.id, payload: fallback }
+          );
+        }
+        const data = catResult.data;
+        if (data) { state.cats.push(data[0]); sortCatsInPlace(); cat = data[0]; }
+        else if (catResult.queued) { state.cats.push(catPayload); sortCatsInPlace(); cat = catPayload; }
       }
       catId = cat ? cat.id : null;
     }
-    const payload = { title: t.title, category_id: catId, priority: t.priority, due_date: t.due_date||null, due_time: t.due_time||null, recur: t.recur||null, notes: t.notes||null, pinned: t.pinned, done: t.done, subtasks: t.subtasks, user_id: currentUser?.id };
-    const { data, error } = await sb.from('tasks').insert([payload]).select();
-    if (!error && data) { state.tasks.push(data[0]); imported++; }
+    const payload = { id: crypto.randomUUID(), title: t.title, category_id: catId, priority: t.priority, due_date: t.due_date||null, due_time: t.due_time||null, recur: t.recur||null, notes: t.notes||null, pinned: t.pinned, done: t.done, subtasks: t.subtasks, user_id: currentUser?.id };
+    const result = await runOrQueue(
+      () => sb.from('tasks').insert([payload]).select(),
+      { table: 'tasks', op: 'insert', rowId: payload.id, payload }
+    );
+    if (!result.error) {
+      const saved = result.data && result.data[0] ? result.data[0] : payload;
+      if (!state.tasks.some(x => x.id === saved.id)) state.tasks.push(saved);
+      imported++;
+    }
   }
-  setSyncStatus('synced');
+  saveLocalCache();
+  setSyncStatus(loadWriteQueue().length ? 'pending' : 'synced');
   render();
   showToast('Imported ' + imported + ' task' + (imported !== 1 ? 's' : '') + ' successfully');
 }
@@ -1562,18 +2329,7 @@ function mobNavDrawer(view) {
 function openMobDrawer() {
   document.getElementById('mob-drawer-overlay').classList.add('open');
   document.getElementById('mob-drawer').classList.add('open');
-  // Refresh category list in drawer
-  const catNav = document.getElementById('mob-cat-nav');
-  catNav.innerHTML = state.cats.map(c => {
-    const cnt = state.tasks.filter(t => !t.done && t.category_id === c.id).length;
-    const isActive = state.view === 'cat-' + c.id;
-    return `<div class="mob-drawer-item${isActive ? ' active' : ''}" onclick="mobNavDrawer('cat-${c.id}')">
-      <span class="mob-drawer-icon">◦</span>
-      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
-      <span onclick="event.stopPropagation();closeMobDrawer();showEditCat('${c.id}')" style="padding:4px 6px;opacity:0.5;font-size:13px">✎</span>
-      <span class="mob-drawer-count">${cnt}</span>
-    </div>`;
-  }).join('');
+  renderMobCatNav();
 }
 
 function closeMobDrawer() {
@@ -1603,6 +2359,118 @@ function updateMobBadges() {
   if (doneBadge) { doneBadge.textContent = doneCnt; }
 }
 
+// ── Getting started tips ──────────────────────────────────────────────────────
+// Bump TIPS_VERSION (e.g. 'v1' → 'v2') to show tips again for every user/device.
+const TIPS_VERSION = 'v3';
+const TIPS = [
+  {
+    id: 'priorities',
+    title: 'Priorities',
+    body: 'Each task has a priority: <span class="badge p1-badge">P1</span> Critical, <span class="badge p2-badge">P2</span> High, <span class="badge p3-badge">P3</span> Normal, and <span class="badge p4-badge">P4</span> Low. New tasks default to P4. Use the chips above the list to filter by priority.'
+  },
+  {
+    id: 'today-vs-all',
+    title: 'Today vs All Tasks',
+    body: 'Today shows tasks due today, overdue tasks, and starred tasks. Tasks without a due date live in All Tasks. Creating a new task from the Today view fills in today’s date as the due date.'
+  },
+  {
+    id: 'starring',
+    title: 'Starring tasks',
+    body: 'Tap the star on a task to pin it. Starred tasks appear in the Starred view and also show up in Today, even if they have no due date.'
+  },
+  {
+    id: 'categories',
+    title: 'Categories',
+    body: 'Group related tasks with categories. Add one from the sidebar (or More on mobile), then assign it when you edit a task. Open a category to see only those tasks.'
+  },
+  {
+    id: 'expand-subtasks',
+    title: 'Show subtasks',
+    body: 'Tap + Subtasks in the filter bar to expand every checklist inline. Tap a task’s subtask count to open just that one. This device remembers the expand-all choice.'
+  },
+  {
+    id: 'reorder-categories',
+    title: 'Reorder categories',
+    body: 'Drag the ⋮⋮ handle next to a category to change its order. On mobile, open More and drag or use the arrows. The order is saved to your account.'
+  },
+  {
+    id: 'recurring',
+    title: 'Recurring tasks',
+    body: 'Set a task to repeat Daily, Weekly, Bi-weekly, Monthly, or Yearly. When you complete a recurring task that has a due date, the next occurrence is scheduled automatically.'
+  },
+  {
+    id: 'offline-and-views',
+    title: 'Offline and last view',
+    body: 'This device remembers the last view you opened. If you go offline, creates, edits, completes, and deletes wait in a queue and sync when you reconnect. The sync pill shows how many changes are pending.'
+  }
+];
+
+function tipsStorageKey() {
+  if (!currentUser || !currentUser.id) return null;
+  return 'tf-tips-' + TIPS_VERSION + '-' + currentUser.id;
+}
+function loadTipsState() {
+  const key = tipsStorageKey();
+  if (!key) return { all: true };
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return { dismissed: [] };
+    const parsed = JSON.parse(raw);
+    if (parsed === true || (parsed && parsed.all)) return { all: true };
+    if (parsed && Array.isArray(parsed.dismissed)) return { dismissed: parsed.dismissed };
+    return { dismissed: [] };
+  } catch (e) {
+    return { dismissed: [] };
+  }
+}
+function saveTipsState(st) {
+  const key = tipsStorageKey();
+  if (!key) return;
+  localStorage.setItem(key, JSON.stringify(st));
+}
+function renderTips() {
+  const wrap = document.getElementById('tips-wrap');
+  const list = document.getElementById('tips-list');
+  if (!wrap || !list) return;
+  const st = loadTipsState();
+  const remaining = (st.all ? [] : TIPS.filter(tip => !st.dismissed.includes(tip.id)));
+  if (!remaining.length) {
+    wrap.classList.remove('show');
+    return;
+  }
+  list.innerHTML = remaining.map(tip =>
+    '<div class="tip-card" data-tip="' + tip.id + '">' +
+      '<div class="tip-card-top">' +
+        '<div>' +
+          '<div class="tip-card-title">' + tip.title + '</div>' +
+          '<div class="tip-card-body">' + tip.body + '</div>' +
+          '<button type="button" class="tip-gotit" onclick="dismissTip(\'' + tip.id + '\')">Got it</button>' +
+        '</div>' +
+        '<button type="button" class="close-btn" title="Dismiss" onclick="dismissTip(\'' + tip.id + '\')">×</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+  wrap.classList.add('show');
+}
+function dismissTip(id) {
+  const st = loadTipsState();
+  if (st.all) return;
+  if (!st.dismissed.includes(id)) st.dismissed.push(id);
+  if (st.dismissed.length >= TIPS.length) saveTipsState({ all: true });
+  else saveTipsState(st);
+  renderTips();
+}
+function dismissAllTips() {
+  saveTipsState({ all: true });
+  renderTips();
+}
+function showTipsAgain() {
+  const key = tipsStorageKey();
+  if (key) localStorage.removeItem(key);
+  closeSettings();
+  renderTips();
+}
+
 // ── Auth ──────────────────────────────────────────────────────────────────────
 let currentUser = null;
 
@@ -1623,6 +2491,17 @@ function switchAuthTab(tab) {
     : 'Already have an account? <a onclick="switchAuthTab(\'signin\')">Sign in</a>';
   document.getElementById('auth-forgot').style.display = isSignIn ? '' : 'none';
   clearAuthMessages();
+}
+
+function toggleAuthEmail() {
+  const section = document.getElementById('auth-email-section');
+  const open = !section.classList.contains('open');
+  section.classList.toggle('open', open);
+  document.getElementById('auth-email-toggle').textContent = open ? 'Hide email sign-in' : 'Use email instead';
+  if (open) {
+    const email = document.getElementById('auth-email');
+    if (email) setTimeout(() => email.focus(), 60);
+  }
 }
 
 function clearAuthMessages() {
@@ -1682,8 +2561,9 @@ async function authSignOut() {
   closeUserMenu();
   await sb.auth.signOut();
   currentUser = null;
-  state.tasks = []; state.cats = [];
+  state.tasks = []; state.cats = []; state.view = 'all';
   render();
+  renderTips();
   showAuthScreen();
 }
 
@@ -1715,7 +2595,10 @@ let _appReady = false;
       setUserUI(session.user);
       hideAuthScreen();
       await loadData();
+      restoreLastView();
+      setView(state.view);
       await loadUserSettings();
+      renderTips();
     } else {
       showAuthScreen();
     }
@@ -1733,13 +2616,24 @@ sb.auth.onAuthStateChange(async (event, session) => {
     setUserUI(session.user);
     hideAuthScreen();
     await loadData();
+    restoreLastView();
+    setView(state.view);
     await loadUserSettings();
+    renderTips();
   } else if (event === 'SIGNED_OUT') {
     currentUser = null;
-    state.tasks = []; state.cats = [];
+    state.tasks = []; state.cats = []; state.view = 'all';
     render();
+    renderTips();
     showAuthScreen();
   }
+});
+
+window.addEventListener('offline', () => setSyncStatus('offline'));
+window.addEventListener('online', async () => {
+  if (!currentUser?.id) return;
+  await flushWriteQueue();
+  await loadData();
 });
 
 // ── PWA: Register Service Worker ──────────────────────────────────────────────

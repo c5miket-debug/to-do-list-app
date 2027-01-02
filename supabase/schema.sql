@@ -2,6 +2,8 @@
 -- INFERRED SCHEMA — derived from application code in index.html.
 -- NOT a live dump of the production database.
 -- Replace this file with a real dump after restore (see supabase/RESTORE.md).
+-- Category order: apply supabase/migrations/20270101_categories_sort_order.sql
+-- in the SQL Editor. Do not run it from the app.
 -- =============================================================================
 --
 -- Unknowns (not visible from the client; confirm against the live project):
@@ -25,7 +27,8 @@ create table if not exists public.categories (
   id         uuid primary key default gen_random_uuid(),
   name       text not null,
   user_id    uuid not null,          -- auth user
-  created_at timestamptz default now()
+  created_at timestamptz default now(),
+  sort_order integer not null default 0  -- per-user sidebar order; see migrations/
 );
 
 -- tasks
